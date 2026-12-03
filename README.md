@@ -10,8 +10,13 @@ for EPUB, PDF and comics.
 ## Install
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/booklore.sh)"
+COMMUNITY_SCRIPTS_URL=https://raw.githubusercontent.com/HatchetMan111/BookloreServer-Proxmox/main \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/BookloreServer-Proxmox/main/ct/booklore.sh)"
 ```
+
+`COMMUNITY_SCRIPTS_URL` is required: the engine fetches `install/<app>-install.sh`
+from that base, and the default base (community-scripts) no longer ships BookLore.
+Without it the run stops with “This script is no longer available”.
 
 The script creates an unprivileged Debian 13 LXC with Docker (nesting + keyctl are
 enabled automatically), writes `/opt/booklore/docker-compose.yml` and starts two
@@ -37,7 +42,8 @@ Change the port with `BOOKLORE_PORT` in `/opt/booklore/.env`, then
 ## Update
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/booklore.sh)" --update
+COMMUNITY_SCRIPTS_URL=https://raw.githubusercontent.com/HatchetMan111/BookloreServer-Proxmox/main \
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/HatchetMan111/BookloreServer-Proxmox/main/ct/booklore.sh)" --update
 ```
 
 or manually:
