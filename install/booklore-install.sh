@@ -13,6 +13,8 @@ setting_up_container
 network_check
 update_os
 
+APP="${APP:-BookLore}"
+
 msg_info "Installing Dependencies"
 $STD apt install -y curl openssl ca-certificates
 msg_ok "Installed Dependencies"
